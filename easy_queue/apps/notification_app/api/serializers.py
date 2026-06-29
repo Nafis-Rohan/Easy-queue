@@ -1,0 +1,11 @@
+from rest_framework import serializers
+from apps.notification_app.models import Notification
+
+
+class NotificationSerializer(serializers.ModelSerializer):
+    username = serializers.CharField(source='user.username', read_only=True)
+
+    class Meta:
+        model = Notification
+        fields = ['id', 'user', 'username', 'message', 'is_read', 'created_at']
+        read_only_fields = ['created_at']
